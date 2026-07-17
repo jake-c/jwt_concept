@@ -7,12 +7,13 @@
 
 const express = require("express");
 const accountController = require("../controllers/accountController");
+const { requireAdmin } = require("../middleware/authMiddleware");
 
 const router = express.Router();
 
 // POST /api/accounts
-//Whenever a POST comes in matching the endpoint ending with api/accounts,
-//Call create account with req and res. The HTTP json body.
+// Whenever a POST comes in matching the endpoint ending with /api/accounts,
+// call createAccount with req and res.
 router.post("/", accountController.createAccount);
 
 // GET /api/accounts
@@ -28,9 +29,10 @@ router.post("/:id/deposit", accountController.deposit);
 router.post("/:id/withdraw", accountController.withdraw);
 
 // DELETE /api/accounts/:id
-router.delete("/:id", accountController.deleteAccount);
+// Protected: requires a valid admin JWT
+router.delete("/:id", requireAdmin, accountController.deleteAccount);
 
 // GET /api/accounts/:id/transactions
 router.get("/:id/transactions", accountController.getTransactions);
 
-module.exports = router; 
+module.exports = router;
